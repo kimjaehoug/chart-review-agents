@@ -30,7 +30,6 @@ At the admission level, it reports whether the admission is attributable to infe
 | `same_info.py`, `icd_organ.py` | Same question with the same sentences; ICD-code reference for organ-specific causes |
 | `train_small.py`, `score_small.py`, `posthoc_small_*.py`, `posthoc_score_small_ext.py` | Smaller model trained on agent labels |
 | `posthoc_cpu.py` | Post hoc analyses: Holm adjustment and coverage–precision by documentation tier |
-| `posthoc_physician_organ.py` | Organs matched to the physicians' recorded source of infection or alternative diagnosis: coverage, precision and balanced accuracy by documentation tier (Supplementary Note 6) |
 | `posthoc_synth_cluster.py`, `posthoc_reader_cluster.py` | Synthetic-set intervals and comparisons resampled by plan, so that an original note and its twin are drawn together (as reported in the paper) |
 | `test_p0.py`, `test_s6v2.py` | Unit tests. They need no GPU and no patient data, and they reproduce the worked example of Fig. 3. |
 | `data/synth_test/` | Synthetic test set: plans and answer key (`cases.jsonl`), generation prompts, the 515 notes, fidelity results, and comparator outputs (`cmp/`) |
