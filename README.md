@@ -30,6 +30,7 @@ At the admission level, it reports whether the admission is attributable to infe
 | `same_info.py`, `icd_organ.py` | Same question with the same sentences; ICD-code reference for organ-specific causes |
 | `train_small.py`, `score_small.py`, `posthoc_small_*.py`, `posthoc_score_small_ext.py` | Smaller model trained on agent labels |
 | `posthoc_cpu.py` | Post hoc analyses: Holm adjustment and coverage–precision by documentation tier |
+| `posthoc_synth_cluster.py`, `posthoc_reader_cluster.py` | Synthetic-set intervals and comparisons resampled by plan, so that an original note and its twin are drawn together (as reported in the paper) |
 | `test_p0.py`, `test_s6v2.py` | Unit tests. They need no GPU and no patient data, and they reproduce the worked example of Fig. 3. |
 | `data/synth_test/` | Synthetic test set: plans and answer key (`cases.jsonl`), generation prompts, the 515 notes, fidelity results, and comparator outputs (`cmp/`) |
 | `data/v3/synth_test/` | Labeller and ablation outputs on the synthetic test set. The comparator files here link to `data/synth_test/cmp/`. |
@@ -53,12 +54,14 @@ python labeler/run_s6v2.py --notes notes.parquet --out s6.jsonl --model Qwen/Qwe
 
 The notes file needs two columns: `hadm_id` and `text`.
 
-To score the synthetic test set from the released outputs:
+To score the synthetic test set from the released outputs, with the plan-level bootstrap reported in the paper (`score_synth_test.py` gives the earlier note-level version):
 
 ```bash
-python score_synth_test.py --cases data/synth_test/cases.jsonl --dir data/v3/synth_test \
+python posthoc_synth_cluster.py --cases data/synth_test/cases.jsonl --dir data/v3/synth_test \
     --fidelity data/synth_test/notes_fidelity.csv
 ```
+
+Bootstrap P values in the post hoc scripts are computed as (k+1)/(B+1), so the smallest attainable two-sided value with 2,000 resamples is 0.001.
 
 ## Data
 

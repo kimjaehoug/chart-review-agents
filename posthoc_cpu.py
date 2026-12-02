@@ -64,7 +64,7 @@ def part_a():
             rows.append({"vs": m, "kappa_m": cohen_kappa_score(y, preds[m]),
                          "diff": cohen_kappa_score(y, preds["labeller"]) - cohen_kappa_score(y, preds[m]),
                          "lo": np.percentile(d, 2.5), "hi": np.percentile(d, 97.5),
-                         "p": min(1.0, 2 * min((d <= 0).mean(), (d >= 0).mean()))})
+                         "p": min(1.0, 2 * min((d <= 0).sum() + 1, (d >= 0).sum() + 1) / (len(d) + 1))})  # (k+1)/(B+1): 0이 되지 않게
         t = pd.DataFrame(rows)
         t["p_holm"] = holm(t.p.values)
         # Holm 단계 하강에 맞춘 동시 구간: k번째로 작은 P에 alpha/(m-k+1)
