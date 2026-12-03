@@ -68,7 +68,7 @@ Bootstrap P values in the post hoc scripts are computed as (k+1)/(B+1), so the s
 
 - **Synthetic test set:** included in this repository. The notes were written by Gemma-4-31B-it from plans, and contain no patient data.
 - **MIMIC-IV-Note 2.2 and MIMIC-IV 3.1:** available to credentialed users from PhysioNet. Outputs on these notes are not released, because they quote note text.
-- **Physician adjudications of MIMIC-IV admissions:** available from the corresponding author on reasonable request to users credentialed for MIMIC-IV-Note.
+- **Physician adjudications of MIMIC-IV admissions:** derived from MIMIC-IV-Note; they cannot be shared by the authors under the applicable data-use restrictions.
 - **External cohort:** cannot be shared under the institutional approval.
 
 ## Licence
